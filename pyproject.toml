@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "servicenow-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for ServiceNow, with an access policy, response budgets and an encoded-query linter"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Nate Jums" }]
+keywords = ["servicenow", "mcp", "model-context-protocol", "llm", "read-only"]
+classifiers = [
+    # Alpha because the protocol layer, policy and client are covered by tests
+    # but the package has not yet been run against a live ServiceNow instance.
+    # See the README's "Status" section.
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Utilities",
+]
+
+# No runtime dependencies, by design. The MCP protocol is implemented directly
+# rather than through an SDK: it is a few hundred lines of newline-delimited
+# JSON-RPC, and a server that installs nothing is a server that cannot be
+# broken by a dependency it did not choose to upgrade.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/natejums/servicenow-mcp"
+Issues = "https://github.com/natejums/servicenow-mcp/issues"
+
+[project.scripts]
+servicenow-mcp = "servicenow_mcp.cli:main"
+
+[tool.setuptools]
+packages = ["servicenow_mcp"]
